@@ -1,0 +1,50 @@
+{
+  "name": "claude-swarm-panel",
+  "displayName": "Claude Swarm",
+  "description": "Live dashboard for Claude Code sessions inside VS Code: agent graph, steps, events and a session sidebar.",
+  "publisher": "khans",
+  "version": "0.3.0",
+  "engines": {
+    "vscode": "^1.100.0"
+  },
+  "categories": [
+    "Visualization"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onStartupFinished",
+    "onWebviewPanel:claudeSwarm.dashboard"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "claudeSwarm.openDashboard",
+        "title": "Claude Merkez'i Aç",
+        "icon": "$(pulse)"
+      }
+    ],
+    "viewsContainers": {
+      "secondarySidebar": [
+        {
+          "id": "claudeSwarm",
+          "title": "Kumanda",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "claudeSwarm": [
+        {
+          "type": "webview",
+          "id": "claudeSwarm.view",
+          "name": "Kumanda"
+        }
+      ]
+    }
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Khans17/claude-swarm-panel.git"
+  }
+}
